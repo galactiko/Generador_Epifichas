@@ -1,0 +1,1 @@
+backend/api/__pycache__ backend/api/management backend/api/migrations backend/api/services backend/api/__init__.py backend/api/admin.py backend/api/apps.py backend/api/models.py backend/api/serializers.py backend/api/tests.py backend/api/urls.py backend/api/views.py

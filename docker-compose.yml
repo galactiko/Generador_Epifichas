@@ -1,0 +1,59 @@
+services:
+  db:
+    image: postgres:15-alpine
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_DB=${DB_NAME}
+      - POSTGRES_USER=${DB_USER}
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+    ports:
+      - "5432:5432"
+    networks:
+      - app_network
+
+  api-be:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    command: gunicorn core.wsgi:application --bind 0.0.0.0:8000 --timeout 600
+    volumes:
+      - ./backend:/app
+    ports:
+      - "8000:8000"
+    environment:
+      - DB_NAME=${DB_NAME}
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DEBUG=1
+      - SECRET_KEY=${DJANGO_SECRET_KEY}
+      - LEGACY_DB_HOST=${LEGACY_DB_HOST}
+      - LEGACY_DB_PORT=${LEGACY_DB_PORT}
+      - LEGACY_DB_NAME=${LEGACY_DB_NAME}
+      - LEGACY_DB_USER=${LEGACY_DB_USER}
+      - LEGACY_DB_PASSWORD=${LEGACY_DB_PASSWORD}
+    depends_on:
+      - db
+    networks:
+      - app_network
+
+  web-fe:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+    depends_on:
+      - api-be
+    networks:
+      - app_network
+
+networks:
+  app_network:
+
+volumes:
+  postgres_data:

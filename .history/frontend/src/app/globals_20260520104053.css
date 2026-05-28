@@ -1,0 +1,50 @@
+<div
+  style={{
+    display: "flex",
+    gap: "10px",
+    marginBottom: "20px",
+    flexWrap: "wrap",
+  }}
+>
+  <button
+    className="button"
+    onClick={() => setTabActiva("identificacion")}
+  >
+    Identificación
+  </button>
+
+  <button
+    className="button"
+    onClick={() => setTabActiva("institucional")}
+  >
+    Institucional
+  </button>
+
+  <button
+    className="button"
+    onClick={() => setTabActiva("demografica")}
+  >
+    Demográfica
+  </button>
+
+  <button
+    className="button"
+    onClick={() => setTabActiva("riesgo")}
+  >
+    Riesgo
+  </button>
+
+  <button
+    className="button"
+    onClick={() => setTabActiva("laboratorio")}
+  >
+    Laboratorio
+  </button>
+
+  <button
+    className="button"
+    onClick={() => setTabActiva("clasificacion")}
+  >
+    Clasificación
+  </button>
+</div>

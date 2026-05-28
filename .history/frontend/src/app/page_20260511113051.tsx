@@ -1,0 +1,239 @@
+"use client";
+
+// ======================================================
+// IMPORTACIONES
+// ======================================================
+import DatosGenerales from "./components/DatosGenerales";
+import Laboratorios from "./components/Laboratorios";
+import Tarv from "./components/Tarv";
+import EstadoEpificha from "./components/EstadoEpificha";
+import FactoresRiesgo from "./components/FactoresRiesgo";
+import InformacionCompleta from "./components/InformacionCompleta";
+// Hook para manejar estados en React
+import { useEffect, useState } from "react";
+
+// ======================================================
+// COMPONENTE PRINCIPAL
+// ======================================================
+
+export default function HomePage() {
+  // ======================================================
+  // ESTADOS DEL FORMULARIO
+  // ======================================================
+
+  // NHC ingresado por el usuario
+  const [nhc, setNhc] = useState("");
+
+  // Fecha inicio del filtro
+  const [fechaInicio, setFechaInicio] = useState("");
+
+  // Fecha fin del filtro
+  const [fechaFin, setFechaFin] = useState("");
+
+  // Resultado completo que devuelve la API
+  const [resultado, setResultado] = useState<any>(null);
+
+  // Código de epificha ingresado manualmente
+  const [codigoEpificha, setCodigoEpificha] = useState("");
+  const [historial, setHistorial] = useState<any[]>([]);
+  // ======================================================
+  // FUNCIÓN BUSCAR PACIENTE
+  // ======================================================
+
+  const buscarPaciente = async () => {
+    try {
+      // Consumimos el endpoint del backend Django
+      const response = await fetch(
+        `http://127.0.0.1:8000/buscar-paciente/?nhc=${nhc}&fecha_inicio=${fechaInicio}&fecha_fin=${fechaFin}`,
+      );
+
+      // Convertimos respuesta a JSON
+      const data = await response.json();
+
+      // Guardamos resultado en estado React
+      setResultado(data);
+    } catch (error) {
+      console.error("Error buscando paciente:", error);
+    }
+  };
+
+  // ======================================================
+  // PACIENTE ACTUAL
+  // ======================================================
+
+  // Tomamos el primer resultado encontrado
+  const paciente =
+    resultado?.resultados?.length > 0 ? resultado.resultados[0] : null;
+
+  // ======================================================
+  // FUNCIÓN GUARDAR CÓDIGO EPIFICHA
+  // ======================================================
+
+  const guardarCodigo = async () => {
+    try {
+      // Validamos que exista paciente cargado
+      if (!paciente) return;
+
+      // Consumimos endpoint backend
+      const response = await fetch("http://127.0.0.1:8000/guardar-codigo/", {
+        method: "POST",
+
+        headers: {
+          "Content-Type": "application/json",
+        },
+
+        // Enviamos datos al backend
+        body: JSON.stringify({
+          nhc: paciente.NoExpedienteClinico,
+          codigo_epificha: codigoEpificha,
+        }),
+      });
+
+      // Convertimos respuesta a JSON
+      const data = await response.json();
+
+      // Mensaje visual
+      alert(data.message);
+    } catch (error) {
+      console.error("Error guardando código:", error);
+    }
+  };
+  // ======================================================
+  // CARGAR HISTORIAL
+  // ======================================================
+
+  const cargarHistorial = async () => {
+    try {
+      const response = await fetch(
+        "http://127.0.0.1:8000/historial-pacientes/",
+      );
+
+      const data = await response.json();
+
+      setHistorial(data.resultados || []);
+    } catch (error) {
+      console.error("Error cargando historial:", error);
+    }
+  };
+
+  // ======================================================
+  // USE EFFECT INICIAL
+  // ======================================================
+
+  useEffect(() => {
+    cargarHistorial();
+  }, []);
+  // ======================================================
+  // VALIDACIÓN DE ESTADO
+  // ======================================================
+
+  // Una epificha está completa si:
+  // - Tiene CD4
+  // - Tiene CV
+  // - Tiene código epificha
+
+  // ======================================================
+  // RENDER PRINCIPAL
+  // ======================================================
+
+  return (
+    <div className="container">
+      {/* ======================================================
+          TÍTULO
+      ====================================================== */}
+
+      <h1>Generador de Epifichas</h1>
+
+      <hr />
+
+      <br />
+
+      {/* ======================================================
+          FORMULARIO DE BÚSQUEDA
+      ====================================================== */}
+
+      <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
+        {/* INPUT NHC */}
+        <input
+          type="text"
+          placeholder="NHC"
+          value={nhc}
+          onChange={(e) => setNhc(e.target.value)}
+        />
+
+        {/* INPUT FECHA INICIO */}
+        <input
+          aria-label="Fecha Inicio"
+          title="Fecha Inicio"
+          type="date"
+          value={fechaInicio}
+          onChange={(e) => setFechaInicio(e.target.value)}
+        />
+
+        {/* INPUT FECHA FIN */}
+        <input
+          aria-label="Fecha Fin"
+          title="Fecha Fin"
+          type="date"
+          value={fechaFin}
+          onChange={(e) => setFechaFin(e.target.value)}
+        />
+
+        {/* BOTÓN BUSCAR */}
+        <button onClick={buscarPaciente}>Buscar</button>
+      </div>
+
+      <br />
+
+      {/* ======================================================
+          FICHA DEL PACIENTE
+      ====================================================== */}
+
+      <div className="card">
+        <h2>Ficha del Paciente</h2>
+
+        <hr />
+
+        {/* ======================================================
+    DATOS GENERALES
+====================================================== */}
+
+        <DatosGenerales paciente={paciente} />
+
+        {/* ======================================================
+    RESIDENCIA
+====================================================== */}
+
+        {/* ======================================================
+    FACTORES DE RIESGO
+====================================================== */}
+
+        <FactoresRiesgo paciente={paciente} />
+
+        {/* ======================================================
+              LABORATORIOS
+          ====================================================== */}
+
+        <Laboratorios paciente={paciente} />
+
+        {/* ======================================================
+              TARV
+          ====================================================== */}
+
+        <Tarv paciente={paciente} />
+        {/* ======================================================
+              EPIFICHA
+          ====================================================== */}
+
+        <EstadoEpificha
+          paciente={paciente}
+          codigoEpificha={codigoEpificha}
+          setCodigoEpificha={setCodigoEpificha}
+          guardarCodigo={guardarCodigo}
+        />
+
+        <InformacionCompleta paciente={paciente} />
+      </div>
+    </div>
+  );
+}

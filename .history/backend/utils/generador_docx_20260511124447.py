@@ -1,0 +1,43 @@
+# ======================================================
+# IMPORTACIONES
+# ======================================================
+
+from docxtpl import DocxTemplate
+import os
+
+# ======================================================
+# FUNCIÓN GENERAR DOCX
+# ======================================================
+
+
+def generar_docx(contexto):
+
+    # ======================================================
+    # RUTAS
+    # ======================================================
+
+    template_path = os.path.join("templates", "FORMATO_EPIFICHA.docx")
+
+    output_path = os.path.join(
+        "output", f"EPIFICHA_{contexto.get('NoExpedienteClinico')}.docx"
+    )
+
+    # ======================================================
+    # CARGAR TEMPLATE
+    # ======================================================
+
+    doc = DocxTemplate(template_path)
+
+    # ======================================================
+    # RENDERIZAR VARIABLES
+    # ======================================================
+
+    doc.render(contexto)
+
+    # ======================================================
+    # GUARDAR DOCX FINAL
+    # ======================================================
+
+    doc.save(output_path)
+
+    return output_path

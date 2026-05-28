@@ -1,0 +1,697 @@
+/* ==========================================================================
+   SISTEMA DE DISEÑO PREMIUM - GENERADOR DE EPIFICHAS
+   ========================================================================== */
+
+/* Importación de tipografía moderna */
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap");
+
+:root {
+  --font-primary:
+    "Outfit", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+  --font-secondary: "Inter", sans-serif;
+
+  /* Colores - Paleta Light */
+  --bg-app: radial-gradient(circle at 10% 20%, #f3f4fd 0%, #f8fafc 90%);
+  --bg-card: rgba(255, 255, 255, 0.85);
+  --bg-sidebar: rgba(255, 255, 255, 0.75);
+  --bg-right-panel: rgba(255, 255, 255, 0.7);
+  --border-color: rgba(79, 70, 229, 0.08);
+  --border-premium: rgba(255, 255, 255, 0.6);
+
+  /* Colores Temáticos */
+  --primary: #5830e0;
+  --primary-hover: #4724c4;
+  --primary-light: rgba(88, 48, 224, 0.08);
+  --slate-dark: #3e4555;
+  --slate-dark-hover: #2d3340;
+
+  --text-main: #1e1b4b;
+  --text-muted: #64748b;
+
+  /* Éxito (Completas) */
+  --success: #10b981;
+  --success-bg: rgba(240, 253, 244, 0.85);
+  --success-border: rgba(16, 185, 129, 0.25);
+  --success-text: #047857;
+
+  /* Advertencia (Incompletas) */
+  --warning: #f59e0b;
+  --warning-bg: rgba(254, 243, 199, 0.85);
+  --warning-border: rgba(245, 158, 11, 0.25);
+  --warning-text: #b45309;
+
+  /* Peligro */
+  --danger: #ef4444;
+  --danger-bg: rgba(254, 242, 242, 0.85);
+  --danger-text: #b91c1c;
+
+  /* Sombras Premium */
+  --shadow-sm:
+    0 4px 6px -1px rgba(79, 70, 229, 0.05),
+    0 2px 4px -1px rgba(79, 70, 229, 0.03);
+  --shadow-md:
+    0 10px 25px -5px rgba(79, 70, 229, 0.08),
+    0 8px 16px -6px rgba(79, 70, 229, 0.05);
+  --shadow-lg:
+    0 20px 40px -10px rgba(79, 70, 229, 0.12),
+    0 10px 20px -8px rgba(79, 70, 229, 0.08);
+}
+
+/* ==========================================================================
+   ESTILOS GENERALES
+   ========================================================================== */
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-primary);
+  background: var(--bg-app);
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+h1 {
+  font-size: 28px;
+  font-weight: 800;
+  color: #312e81;
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #312e81;
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-main);
+  margin: 0 0 8px 0;
+}
+
+/* ==========================================================================
+   ANIMACIONES
+   ========================================================================== */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ==========================================================================
+   DISEÑO DE LAYOUT Y CONTENEDORES
+   ========================================================================== */
+
+.app-layout {
+  display: grid;
+  grid-template-columns: 210px 1fr 280px;
+  min-height: 100vh;
+  background: transparent;
+}
+
+.sidebar {
+  background: var(--bg-sidebar);
+  backdrop-filter: blur(16px);
+  border-right: 1px solid var(--border-color);
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.01);
+}
+
+.main-content {
+  padding: 24px 30px;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.right-panel {
+  background: var(--bg-right-panel);
+  backdrop-filter: blur(16px);
+  border-left: 1px solid var(--border-color);
+  padding: 24px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+}
+
+/* ==========================================================================
+   ELEMENTOS DE INTERFAZ (BOTONES, INPUTS, CARDS)
+   ========================================================================== */
+
+.card {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 20px;
+  border: 1px solid var(--border-premium);
+  box-shadow: var(--shadow-md);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.input {
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(79, 70, 229, 0.15);
+  background: rgba(255, 255, 255, 0.9);
+  font-size: 14px;
+  font-family: var(--font-secondary);
+  color: var(--text-main);
+  outline: none;
+  transition: all 0.2s ease;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.01);
+}
+
+.input:focus {
+  border-color: var(--primary);
+  box-shadow:
+    0 0 0 4px rgba(88, 48, 224, 0.12),
+    inset 0 2px 4px rgba(0, 0, 0, 0.01);
+}
+
+.input::placeholder {
+  color: #94a3b8;
+}
+
+/* Botones Premium */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+  background: var(--primary);
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--font-primary);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 12px rgba(88, 48, 224, 0.25);
+}
+
+.button:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(88, 48, 224, 0.35);
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Botones de colores específicos */
+.btn-purple {
+  background: var(--primary);
+  box-shadow: 0 4px 12px rgba(88, 48, 224, 0.22);
+}
+.btn-purple:hover {
+  background: var(--primary-hover);
+  box-shadow: 0 6px 16px rgba(88, 48, 224, 0.32);
+}
+
+.btn-slate {
+  background: var(--slate-dark);
+  box-shadow: 0 4px 12px rgba(62, 69, 85, 0.2);
+}
+.btn-slate:hover {
+  background: var(--slate-dark-hover);
+  box-shadow: 0 6px 16px rgba(62, 69, 85, 0.3);
+}
+
+/* ==========================================================================
+   MENU LATERAL (SIDEBAR)
+   ========================================================================== */
+
+.sidebar-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #312e81;
+  margin-bottom: 24px;
+  letter-spacing: -0.3px;
+  padding-left: 6px;
+}
+
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sidebar-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(88, 48, 224, 0.15);
+  background: #ffffff;
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: var(--shadow-sm);
+}
+
+.sidebar-button svg {
+  font-size: 16px;
+  transition: transform 0.25s ease;
+}
+
+.sidebar-button:hover {
+  background: var(--primary-light);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(88, 48, 224, 0.08);
+}
+
+.sidebar-button:hover svg {
+  transform: scale(1.1);
+}
+
+.sidebar-button-active {
+  background: linear-gradient(135deg, var(--primary), #7c3aed);
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 8px 16px rgba(88, 48, 224, 0.22);
+}
+
+.sidebar-button-active:hover {
+  background: linear-gradient(135deg, var(--primary), #7c3aed);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(88, 48, 224, 0.28);
+}
+
+/* ==========================================================================
+   BARRA DE BÚSQUEDA Y ELEMENTOS DE ENTRADA
+   ========================================================================== */
+
+.search-container {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.search-input {
+  width: 320px;
+}
+
+/* Tema y Utilidades */
+.theme-toggle {
+  width: 46px;
+  height: 46px;
+  border: none;
+  border-radius: 12px;
+  background: white;
+  border: 1px solid var(--border-color);
+  color: var(--slate-dark);
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.theme-toggle:hover {
+  background: #f1f5f9;
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   ESTADO VACÍO (EMPTY STATE)
+   ========================================================================== */
+
+.empty-state-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 380px;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.empty-state-icon {
+  font-size: 72px;
+  color: #cbd5e1;
+  margin-bottom: 20px;
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.empty-state-text {
+  font-size: 15px;
+  color: var(--text-muted);
+  max-width: 280px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   CARDS DE INFORMACIÓN (CAMPOS)
+   ========================================================================== */
+
+.info-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  padding: 16px;
+  border: 1px solid rgba(79, 70, 229, 0.05);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.25s ease;
+}
+
+.info-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(88, 48, 224, 0.15);
+}
+
+.info-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.info-value {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-main);
+  word-break: break-word;
+}
+
+/* ==========================================================================
+   TARJETAS MÉTRICAS E INDICADORES (LABS Y PANEL DERECHO)
+   ========================================================================== */
+
+.metric-card {
+  background: linear-gradient(135deg, var(--primary), #7c3aed);
+  color: white;
+  border-radius: 18px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 10px 20px rgba(88, 48, 224, 0.2);
+  transition: all 0.25s ease;
+}
+
+.metric-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(88, 48, 224, 0.28);
+}
+
+.metric-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  opacity: 0.85;
+  font-weight: 600;
+}
+
+.metric-value {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* Tarjetas de Métricas de Éxito y Advertencia (Mockup) */
+.metric-card-success {
+  background: var(--success-bg);
+  border: 1.5px solid var(--success-border);
+  border-radius: 16px;
+  padding: 16px;
+  color: var(--success-text);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.25s ease;
+}
+
+.metric-card-success:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(16, 185, 129, 0.08);
+  border-color: rgba(16, 185, 129, 0.4);
+}
+
+.metric-card-warning {
+  background: var(--warning-bg);
+  border: 1.5px solid var(--warning-border);
+  border-radius: 16px;
+  padding: 16px;
+  color: var(--warning-text);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.25s ease;
+}
+
+.metric-card-warning:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(245, 158, 11, 0.08);
+  border-color: rgba(245, 158, 11, 0.4);
+}
+
+/* Badges de Estado */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.badge-success {
+  background: rgba(16, 185, 129, 0.12);
+  color: var(--success-text);
+}
+
+.badge-warning {
+  background: rgba(245, 158, 11, 0.12);
+  color: var(--warning-text);
+}
+
+.badge-danger {
+  background: rgba(239, 68, 68, 0.12);
+  color: var(--danger-text);
+}
+
+/* ==========================================================================
+   TABLA DE HISTORIAL
+   ========================================================================== */
+
+.tabla-moderna {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 8px;
+}
+
+.tabla-moderna thead th {
+  text-align: left;
+  padding: 10px 14px;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tabla-moderna tbody tr {
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+  transition: all 0.2s ease;
+}
+
+.tabla-moderna tbody tr:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 12px rgba(88, 48, 224, 0.05);
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.tabla-moderna td {
+  padding: 14px;
+  font-size: 14px;
+  border-top: 1px solid rgba(0, 0, 0, 0.01);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.01);
+}
+
+.tabla-moderna tbody tr td:first-child {
+  border-top-left-radius: 12px;
+  border-bottom-left-radius: 12px;
+  border-left: 1px solid rgba(0, 0, 0, 0.01);
+}
+
+.tabla-moderna tbody tr td:last-child {
+  border-top-right-radius: 12px;
+  border-bottom-right-radius: 12px;
+  border-right: 1px solid rgba(0, 0, 0, 0.01);
+}
+
+/* ==========================================================================
+   SCROLLBAR PERSONALIZADO
+   ========================================================================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(88, 48, 224, 0.15);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(88, 48, 224, 0.3);
+}
+
+/* ==========================================================================
+   ESTILOS COMPATIBLES MODO OSCURO (OPCIONAL)
+   ========================================================================== */
+
+.dark {
+  --bg-app: radial-gradient(circle at 10% 20%, #0f1026 0%, #090d16 90%);
+  --bg-card: rgba(15, 23, 42, 0.85);
+  --bg-sidebar: rgba(15, 23, 42, 0.75);
+  --bg-right-panel: rgba(15, 23, 42, 0.7);
+  --border-color: rgba(255, 255, 255, 0.05);
+  --border-premium: rgba(255, 255, 255, 0.05);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+
+  --primary-light: rgba(99, 102, 241, 0.15);
+  --success-bg: rgba(6, 78, 59, 0.45);
+  --success-border: rgba(16, 185, 129, 0.2);
+  --success-text: #34d399;
+
+  --warning-bg: rgba(120, 53, 4, 0.45);
+  --warning-border: rgba(245, 158, 11, 0.2);
+  --warning-text: #fbbf24;
+}
+
+.dark .sidebar-button {
+  background: rgba(30, 41, 59, 0.6);
+  border-color: rgba(255, 255, 255, 0.05);
+  color: #a5b4fc;
+}
+
+.dark .sidebar-button:hover {
+  background: rgba(99, 102, 241, 0.2);
+  color: white;
+}
+
+.dark .sidebar-button-active {
+  background: linear-gradient(135deg, var(--primary), #7c3aed);
+  color: white;
+}
+
+.dark .input {
+  background: rgba(15, 23, 42, 0.8);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.dark .info-card {
+  background: rgba(30, 41, 59, 0.5);
+  border-color: rgba(255, 255, 255, 0.05);
+}
+
+.dark .tabla-moderna tbody tr {
+  background: rgba(30, 41, 59, 0.45);
+}
+
+.dark .tabla-moderna tbody tr:hover {
+  background: rgba(30, 41, 59, 0.7);
+}
+
+.dark h1,
+.dark h2 {
+  color: #e0e7ff;
+}
+
+.dark .theme-toggle {
+  background: rgba(30, 41, 59, 0.6);
+  color: #f1f5f9;
+}
+
+/* ======================================================
+   LOGO SIDEBAR
+====================================================== */
+
+.sidebar-logo-container {
+  width: 100%;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  margin-bottom: 14px;
+
+  padding-top: 8px;
+}
+
+.sidebar-logo {
+  width: 170px;
+
+  height: auto;
+
+  object-fit: contain;
+}
